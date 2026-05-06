@@ -1,7 +1,7 @@
 import axios from 'axios'
 import type { Client, Project, Task, ActivityLog, File, Invoice } from '../types'
 
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+const BASE_URL = import.meta.env.VITE_API_URL || (typeof window !== 'undefined' && window.location.hostname !== 'localhost' ? '/api' : 'http://localhost:5000/api')
 
 const apiInstance = axios.create({
   baseURL: BASE_URL,
