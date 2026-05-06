@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate, useSearchParams, Link } from 'react-router-dom'
-import { Lock, Loader2, AlertCircle, CheckCircle2, ShieldCheck } from 'lucide-react'
+import { Lock, Loader2, AlertCircle } from 'lucide-react'
 import { AuthLayout } from '../layouts/AuthLayout'
 import { Input } from '../components/ui/Input'
 import { Button } from '../components/ui/Button'
