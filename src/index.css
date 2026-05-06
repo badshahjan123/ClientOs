@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", "Geist", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-background: #FAFAFA;
+  --color-foreground: #09090B;
+  
+  --color-primary: #18181B;
+  --color-primary-foreground: #FFFFFF;
+  
+  --color-border: #E4E4E7;
+}
+
+@layer base {
+  body {
+    @apply bg-zinc-50 text-zinc-950 font-sans antialiased selection:bg-indigo-500/30;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+  }
+  html.dark body {
+    background-color: #09090b !important;
+    color: #fafafa !important;
+  }
+}
+
+/* Base Card */
+.pulse-card {
+  @apply rounded-[32px] p-8 bg-white border border-black/5 shadow-sm transition-all duration-300;
+}
+
+.pulse-card-dark {
+  @apply bg-black rounded-[40px] p-10 text-white shadow-2xl;
+  background: #000000;
+}
+
+/* Typography */
+.text-muted {
+  @apply text-slate-500 font-medium;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #000;
+  border-radius: 10px;
+}
+
+/* Print Overrides to only show the customized invoice */
+@media print {
+  /* Hide sidebar, command bar, background glowing orbs, and customization controls */
+  aside,
+  header,
+  footer,
+  nav,
+  button,
+  .print\:hidden,
+  #command-bar,
+  [role="dialog"] {
+    display: none !important;
+  }
+  
+  /* Reset the main container so it occupies the full page on paper */
+  body, html, #root, .h-screen, div[class*="h-screen"] {
+    height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    background: white !important;
+    color: black !important;
+  }
+  
+  main {
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    position: static !important;
+  }
+  
+  main > div {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
